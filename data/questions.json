@@ -1,0 +1,16 @@
+[
+    {
+        "id": 101,
+        "question_text": "What does CPU stand for?",
+        "options": ["Central Processing Unit", "Central Program Unit", "Computer Personal Unit", "Central Processor Under"],
+        "correct_answer_id": 0,
+        "explanation": "The CPU, or Central Processing Unit, is the primary component of a computer that executes instructions."
+    },
+    {
+        "id": 102,
+        "question_text": "Which language is this backend written in?",
+        "options": ["Java", "C++", "Python", "Ruby"],
+        "correct_answer_id": 2,
+        "explanation": "Flask is a micro web framework written in Python."
+    }
+]

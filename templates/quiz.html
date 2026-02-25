@@ -1,0 +1,54 @@
+<!-- templates/quiz.html -->
+{% extends "base.html" %}
+
+{% block content %}
+    
+    {% if score %}
+    <!-- Score Card -->
+    <div style="border: 2px solid {{ score.color }}; padding: 20px; margin-bottom: 20px; border-radius: 10px; background-color: #f9f9f9;">
+        <h2 style="color: {{ score.color }}; margin: 0;">Your Score: {{ score.percent }}%</h2>
+        <h3 style="color: {{ score.color }}; margin-top: 5px;">Result: {{ score.feedback }}</h3>
+    </div>
+    {% endif %}
+
+    <p>Total Questions: {{ questions|length }}</p>
+
+    <form method="POST">
+        {% for q in questions %}
+        <div class="card">
+            <h3>Q{{ q.id }}: {{ q.question_text }}</h3>
+            
+            <ul class="options">
+                {% for option in q.options %}
+                <li>
+                    <input type="radio" name="answer_{{ q.id }}" value="{{ loop.index0 }}"
+                           {% if selected and selected[q.id] == loop.index0 %} checked {% endif %} >
+                    
+                    {% if selected %}
+                        {% if loop.index0 == q.correct_answer_id %}
+                            <span style="color: green; font-weight: bold;">{{ option }} (Correct!)</span>
+                        {% elif selected[q.id] == loop.index0 %}
+                            <span style="color: red; text-decoration: line-through;">{{ option }} (Wrong)</span>
+                        {% else %}
+                            <span>{{ option }}</span>
+                        {% endif %}
+                    {% else %}
+                        <label>{{ option }}</label>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+
+            <!-- EXPLANATION CARD: Only shows after submission -->
+            {% if selected %}
+            <div style="margin-top: 15px; padding: 10px; background-color: #f0f8ff; border-left: 4px solid #007bff;">
+                <strong>Explanation:</strong>
+                <p style="margin: 5px 0 0 0;">{{ q.explanation }}</p>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <button type="submit">Check Answers</button>
+    </form>
+{% endblock %}
